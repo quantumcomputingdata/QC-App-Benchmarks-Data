@@ -34,11 +34,23 @@ export PATH="$HOME/apps/qhpctools/bin:$HOME/bin"
 
 When executing the QED-C benchmarks or other related project code, we make use of Qiskit, CUDA-Q, and MPI. The instructions here assume you are familiar with setting up a Python environment on a Linux OS.
 
-In your .bashrc file (which is executed on login and at the start of a SLURM job), be sure to include these modules:
+In your .bashrc file (which is executed on login and at the start of a SLURM job), source the setup script from **qhpctools**:
 ```
-module load openmpi
-module load python/3.12
+source $HOME/apps/qhpctools/bin/perlmutter_env.sh
 ```
+It loads Python 3.14 and Cray MPICH, and lets CUDA-Q find the MPI library it needs for multi-GPU (mgpu) runs:
+```
+module load python/3.14-26.11.0
+module unload openmpi
+module load cray-mpich
+export LD_LIBRARY_PATH=$CRAY_MPICH_DIR/lib:$CRAY_LD_LIBRARY_PATH:$LD_LIBRARY_PATH
+```
+**NOTE:** Before December 2026 this section said `module load openmpi` and `module load python/3.12`. That only works with a Python 3.12 environment whose mpi4py is built on OpenMPI. The Python 3.14 module's mpi4py is built on Cray MPICH, and loading openmpi with it makes every MPI rank run alone. A run that is really using MPI prints `Using 4 tasks` (for 4 GPUs), not `Using 1 tasks`. Quick check on a GPU node (should print `0 4` to `3 4`):
+```
+srun -n 4 python -c "from mpi4py import MPI; print(MPI.COMM_WORLD.Get_rank(), MPI.COMM_WORLD.Get_size())"
+```
+**NOTE:** `run_bms.sh` and `run_rcs_tests.sh` no longer `module load openmpi` (the line is commented out); they rely on the environment set up at login.
+
 Qiskit and CUDA-Q should be available as pip packages as usual.
 ```
 pip install qiskit

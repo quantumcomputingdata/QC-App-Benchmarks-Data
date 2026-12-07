@@ -28,7 +28,8 @@ echo QEDCBMS_DATA_SUFFIX=$QEDCBMS_DATA_SUFFIX
 #echo $GPULOG_PID
 
 # make sure MPI is loaded
-module load openmpi
+# Python 3.14: MPI is Cray MPICH, set up by qhpctools/bin/perlmutter_env.sh; loading openmpi breaks it
+#module load openmpi
 
 # this is slow, omit for now
 # echo "CUDAQ version: $(python -c 'import cudaq; print(cudaq.__version__)')"
