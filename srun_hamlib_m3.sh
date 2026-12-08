@@ -16,8 +16,8 @@ echo `date`: Executing HamLib Benchmark method 3 on $NUM_GPUS GPUs ...
 #appargs=(-a cudaq -c 2 -s 1000 -min $MIN -max $MAX -k 2 -m 3 -ham condensedmatter/tfim/tfim -params 1D-grid:pbc,_h:2)
 appargs=(-a cudaq -c 2 -s 1000 -min $MIN -max $MAX -k 1 -m 3 -steps 10)
 
-echo srun -n $1 python -m mpi4py -m hamlib.hamlib_simulation_benchmark "${appargs[@]}" 
+echo srun -n $1 python -m mpi4py -m qedcbench.hamlib.hamlib_simulation_benchmark "${appargs[@]}" 
 
-srun -n $1 python -m mpi4py -m hamlib.hamlib_simulation_benchmark "${appargs[@]}" 2>&1 | tee hamlib_m3.log
+srun -n $1 python -m mpi4py -m qedcbench.hamlib.hamlib_simulation_benchmark "${appargs[@]}" 2>&1 | tee hamlib_m3.log
 
  
