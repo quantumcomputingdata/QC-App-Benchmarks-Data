@@ -2,7 +2,7 @@
 #SBATCH -G 1
 #SBATCH -C gpu&hbm80g
 #SBATCH -q regular
-#SBATCH -t 00:15:00
+#SBATCH -t 00:30:00
 #SBATCH -J my_batch_bms
 #SBATCH -o slurm-%j.out
 #SBATCH --mail-type=END,FAIL
@@ -110,7 +110,7 @@ unset CUDAQ_MAX_GPU_MEMORY_GB
 # The estimate_expectation() function requires twice the memory
 export CUDAQ_MAX_GPU_MEMORY_GB=40
 
-#./srun_hamlib.sh $TOTAL_GPUS $HMIN $HMAX
+./srun_hamlib.sh $TOTAL_GPUS $HMIN $HMAX
 
 ####################
 # Clean up variables
